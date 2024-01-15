@@ -22,3 +22,24 @@ There are several ways to install Java based on your operating system. This guid
 
 ### Linux
 While most of development has been done and tested using the Temurin variant of the JDK, others variant fron different vendors should work identically. The install instructions for the temurin version can be found  [here](https://adoptium.net/installation/linux/)
+
+### MacOS
+For apple computers most vendor provide installers which you can simply download and run. Alternatively, you may also choose to install via package manager such as Homebrew or MacPorts.
+
+For installing through Homebrew one simply needs to execute the following command to obtain the latest JDK.
+```Bash
+brew install --cask temurin
+```
+
+### Windows
+Like MacOS most vendors also provide installers for their JDK.
+
+Alternatively, if you wish to use Windows subsystems for Linux (WSL), simply follow the instructions for linux.
+
+**NB!** There are multiple tools available if you wish to have multiple versions of Java or other tools and runtimes such as [asdf](https://asdf-vm.com/) and [SDKMan!](https://sdkman.io/). The instructions on installing and using them can be found in their respective documentations.
+
+## Go
+
+For installing go, the simplest solution is to follow the exact guide provided on the [Go website](https://go.dev/learn/) itself, regardless of the Operating system.
+
+## Docker
