@@ -1,47 +1,45 @@
-Welcome to the "Setting Up Local Deployment" section for the FEGA-Norway project. This guide is designed to streamline your setup process, making it as efficient and user-friendly as possible. Suitable for both experienced developers and those new to the project, we'll guide you through each step to ensure your local deployment is ready for action.
+# Setting Up Local Deployment for the FEGA-Norway Project
 
-# Prerequisites
+Welcome to the setup guide for local deployment on the FEGA-Norway project. This comprehensive guide is tailored to assist both new and experienced developers in establishing a robust development environment. Our goal is to facilitate a seamless and efficient setup process for you.
 
-To get started, ensure you have the following installed:
+## Prerequisites
 
-1. Java 21: The core programming language for the project.
-1. Go 1.21: Required for specific GoLang modules.
-1. Docker: Essential for creating isolated environments and running services.
+Before you begin, it's crucial to have the following tools and languages installed on your system:
 
-# Recommended Tools
+1. **Java 21:** The primary programming language used in the project.
+2. **Go 1.21:** Essential for working with specific GoLang modules.
+3. **Docker:** A key tool for creating isolated environments and running various services.
 
-While not mandatory, these tools can enhance your development experience:
+## Recommended Development Tools
 
-1. Gradle CLI: For handling compilation and build processes.
-1. IntelliJ IDE: Popular among Java developers, it streamlines many aspects of Java development. However, alternatives like VSCode, emacs, or NeoVim are also compatible and can be equally effective.
+These tools are not mandatory but can significantly enhance your development experience:
 
-The use of IntelliJ IDE is a preference, not a necessity. It's known for easing typical Java development challenges and can potentially accelerate your workflow. But rest assured, regardless of your IDE choice, the Gradle build tool will manage all compilation, building, and testing, ensuring a smooth contribution process for everyone.
+1. **Gradle CLI:** A powerful tool for managing compilation and build processes.
+2. **IntelliJ IDE (or alternatives):** While IntelliJ is highly recommended for Java development, alternatives like VSCode, Emacs, or NeoVim can also be effective. The choice of IDE is a matter of personal preference and workflow compatibility. The Gradle build tool ensures a consistent build process regardless of the IDE used.
 
-## Java
-There are several ways to install Java based on your operating system. This guide will go over Linux, MacOS and Windows setups.
+### Detailed Java Installation Guide
 
-### Linux
-While most of development has been done and tested using the Temurin variant of the JDK, others variant fron different vendors should work identically. The install instructions for the temurin version can be found  [here](https://adoptium.net/installation/linux/)
+#### Linux
+- We primarily use the Temurin variant of the JDK. However, other JDK variants from different vendors should work similarly.
+- Installation instructions for Temurin can be found [here](https://adoptium.net/installation/linux/).
 
-### MacOS
-For apple computers most vendor provide installers which you can simply download and run. Alternatively, you may also choose to install via package manager such as Homebrew or MacPorts.
+#### MacOS
+- Most JDK vendors provide easy-to-use installers for macOS.
+- For Homebrew users, install the latest JDK using:
+  ```Bash
+  brew install --cask temurin
+  ```
 
-For installing through Homebrew one simply needs to execute the following command to obtain the latest JDK.
-```Bash
-brew install --cask temurin
-```
+Alternatively, MacPorts or direct installer downloads from JDK vendors are also viable options.
 
-### Windows
-Like MacOS most vendors also provide installers for their JDK.
+#### Windows
+* Windows users can download JDK installers directly from vendor websites.
+* For WSL (Windows Subsystem for Linux) users, follow the Linux installation instructions.
+**Tip:** Tools like [asdf](https://asdf-vm.com/) and [SDKMan!](https://sdkman.io/) are excellent for managing multiple Java versions. Their documentation offers detailed installation and usage instructions.
 
-Alternatively, if you wish to use Windows subsystems for Linux (WSL), simply follow the instructions for linux.
+## Setting Up Go
+Follow the official Go installation guide, which provides detailed instructions for all operating systems. You can find it [here](https://go.dev/learn/).
 
-**NB!** There are multiple tools available if you wish to have multiple versions of Java or other tools and runtimes such as [asdf](https://asdf-vm.com/) and [SDKMan!](https://sdkman.io/). The instructions on installing and using them can be found in their respective documentations.
-
-## Go
-
-For installing go, the simplest solution is to follow the exact guide provided on the [Go website](https://go.dev/learn/) itself, regardless of the Operating system.
-
-## Docker
-While building the mono-repo doesn't require docker. Orchestration of the various microservices depends on docker and specifically `docker-compose`.
-The detailed guides on how to setup docker for your specific operating system and architecture can be found [here](https://docs.docker.com/get-docker/)
+## Docker and Docker-Compose
+While Docker isn't required for building the monorepo, it's essential for orchestrating the microservices.
+Find comprehensive installation guides for Docker tailored to your operating system and architecture [here](https://docs.docker.com/get-docker/).
