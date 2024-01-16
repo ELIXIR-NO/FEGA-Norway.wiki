@@ -43,3 +43,5 @@ Alternatively, if you wish to use Windows subsystems for Linux (WSL), simply fol
 For installing go, the simplest solution is to follow the exact guide provided on the [Go website](https://go.dev/learn/) itself, regardless of the Operating system.
 
 ## Docker
+While building the mono-repo doesn't require docker. Orchestration of the various microservices depends on docker and specifically `docker-compose`.
+The detailed guides on how to setup docker for your specific operating system and architecture can be found [here](https://docs.docker.com/get-docker/)
