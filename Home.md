@@ -8,7 +8,7 @@ FEGA-Norway is an ambitious effort to merge various repositories into a single, 
 Setting up is straightforward:
 * Install Java 21 and go-Lang following vendor instructions.
 * Clone the Repository: Clone the repository to your local machine.
-* Simply use the desired gralde commands to build, test, format, etc.
+* Simply use the desired gradle commands to build, test, format, etc.
 
 For detailed instructions follow the guide setup guide.
 
