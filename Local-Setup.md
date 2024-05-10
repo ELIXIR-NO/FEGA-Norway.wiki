@@ -176,8 +176,6 @@ Remove the stale images:
 docker rmi tsd-proxy:latest tsd-api-mock:latest mq-interceptor:latest --force
 ```
 
-Restart the Docker Daemon:
-```bash
-sudo systemctl restart docker
-```
+And then finally, restart the Docker Daemon.
+
 </details>
