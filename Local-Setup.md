@@ -114,7 +114,7 @@ The following ports **must** be free when running the setup.
 `5432 5672 5433 80 5673 15672 25672` if any other service is
 running please make sure you stop them or map the service ports
 in the [docker-compose.template.yml](https://github.com/ELIXIR-NO/FEGA-Norway/blob/main/e2eTests/docker-compose.template.yml)
-file to match your needs.
+file to different ones to match your needs.
 </details>
 
 <details>
