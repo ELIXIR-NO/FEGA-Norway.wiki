@@ -112,11 +112,9 @@ docker rm tsd db mq proxy interceptor postgres ingest verify finalize mapper doa
 
 The following ports **must** be free when running the setup.
 `5432 5672 5433 80 5673 15672 25672` if any other service is
-running please make sure you stop them.
-
-```bash
-lsof -ti:5432 -ti:5672 -ti:5433 -ti:80 -ti:5673 -ti:15672 -ti:25672 | xargs kill -9
-```
+running please make sure you stop them or map the service ports
+in the [docker-compose.template.yml](https://github.com/ELIXIR-NO/FEGA-Norway/blob/main/e2eTests/docker-compose.template.yml)
+file to match your needs.
 </details>
 
 <details>
