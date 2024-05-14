@@ -145,9 +145,6 @@ For migration guidance to Docker Compose, visit [migrate to docker compose](http
 
 Do a docker daemon restart.
 
-```bash
-sudo systemctl restart docker
-```
 </details>
 
 <details>
