@@ -11,6 +11,10 @@ This FAQ is intended as an internal resource for people working on the FEGA Norw
 - How to [name PRs](https://www.conventionalcommits.org/en/v1.0.0/):  type<scope>: description
 - How to merge PRs:  First “rebase” (if necessary) then use “merge commit”
 
+## Versioning Conventions
+
+- How to bump minor/major versions.
+- How to edit commit message in case of a mistake.
 
 ## Various
 * How to increment the minor/major version number of an artifact (rather than the automatic patch-increment)
