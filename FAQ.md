@@ -33,11 +33,11 @@ This FAQ is intended as an internal resource for people working on the FEGA Norw
 * What to do when the e2etest is not working? (not relying on IDE/Intellij)
 
 ## Web pages
-* How to maintain the FEGA Norway Web Pages (or link to it in the other "FEGA Norway Web pages" repo)
+* How to maintain the FEGA Norway Web Pages 
 
-> The FEGA Norway web pages are static web pages maintained in a separate repo (link).
+> The FEGA Norway web pages are static web pages maintained in a separate repo ([link](https://github.com/ELIXIR-NO/FEGA-Norway-webpages)).
 >
-> A checked-out version of the web pages must be available in a folder that is mounted by the LocalEGATSDProxy service to serve this content. An update to the content on a web server can then simply be done by pulling updates from GitHub.
+> A checked-out version of the web pages must be available in a folder that is mounted by the LocalEGA-TSD-Proxy service to serve this content. An update to the content on a web server can then simply be done by pulling updates from GitHub.
 >
 > NB! Access to the .github folder inside this web-site folder needs to be blocked at nginx or similar level
 >
