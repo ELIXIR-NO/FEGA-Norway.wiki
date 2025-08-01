@@ -103,7 +103,7 @@ docker rm tsd db mq proxy interceptor postgres db ingest verify finalize mapper 
 <details>
   <summary>When I try to run `./dev.sh start` it doesn't build and run</summary>
 
-Try restarting the Docker daemon or run <pre>./dev.sh restart_docker_daemon</pre>.
+Try restarting the Docker daemon or run `./dev.sh restart_docker_daemon`.
 </details>
 
 <details>
