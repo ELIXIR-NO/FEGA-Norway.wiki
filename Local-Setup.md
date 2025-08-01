@@ -53,44 +53,37 @@ Find comprehensive installation guides for Docker tailored to your operating sys
 
 #### To start the orchestration
 
+We use a development script to automate some tasks. This file is in the project root
+and you have to be there to run the following  ommands.
+
 ```bash
-# Navigate to the project root first.
-./gradlew start-docker-containers
+./dev.sh start
 ```
 
 #### To stop the orchestration
 
-```bash
-# Navigate to the project root first.
-./gradlew stop-docker-containers
-```
+  ```bash
+  ./dev.sh stop
+  ```
 
 #### Deploy changes of modules
 
-**Scenario 1:**
-Say for example you modified a component in `services/`:
+Say for example you modified a component in `services/` or a library located in `lib/` folder (say: `clearinghouse`)
 
-1. Build the sub-module first. i.e., `./gradlew :services:tsd-api-mock:assemble`
-2. Navigate into `e2eTests` folder
-2. Run `docker compose up -d tsd` (It will deploy the new component)
+You can simply execute:
 
-Here's the reference. Additionally, you can take a look at
-the [docker-compose.template.yml](https://github.com/ELIXIR-NO/FEGA-Norway/blob/main/e2eTests/docker-compose.template.yml) file.
-
-| Module name         | Compose service name |
-|---------------------|----------------------|
-| tsd-api-mock        | tsd                  |
-| mq-interceptor      | interceptor          |
-| localega-tsd-proxy  | proxy                |
-
-**Scenario 2:**
-You modified a library located in `lib/` folder (say: `clearinghouse`)
-
-1. Find the affected services/modules within the project.
-2. Assemble the lib. i.e., `./gradlew :lib:clearinghouse:assemble`
-3. Also, assemble `./gradlew :services:localega-tsd-proxy:assemble`
-4. Navigate into `e2eTests` folder
-5. Run `docker compose up -d proxy` (It will deploy the new component)
+  ```bash
+  # libs
+  ./dev.sh rebuild_clearinghouse
+  ./dev.sh rebuild_tsd_file_api_client
+  ./dev.sh rebuild_crypt4gh
+  # services
+  ./dev.sh rebuild_and_deploy_proxy
+  ./dev.sh rebuild_and_deploy_tsd
+  ./dev.sh rebuild_and_deploy_heartbeat_sub
+  ./dev.sh rebuild_and_deploy_heartbeat_pub
+  ./dev.sh rebuild_and_deploy_mq_interceptor
+  ```
 
 # Troubleshooting
 
@@ -103,8 +96,14 @@ If for some reason it complaints about conflicting container
 names, we suggest you manually remove those.
 
 ```bash
-docker rm tsd db mq proxy interceptor postgres ingest verify finalize mapper doa cegamq cegaauth
+docker rm tsd db mq proxy interceptor postgres db ingest verify finalize mapper intercept doa cegamq cegaauth heartbeat-pub heartbeat-sub redis file-orchestrator e2e-tests
 ```
+</details>
+
+<details>
+  <summary>When I try to run <pre>./dev.sh start</pre> it doesn't build and run</summary>
+
+Try restarting the Docker daemon or run <pre>./dev.sh restart_docker_daemon</pre>.
 </details>
 
 <details>
@@ -143,7 +142,7 @@ For migration guidance to Docker Compose, visit [migrate to docker compose](http
 <details>
   <summary>Docker fails to build mq-interceptor (dial tcp: lookup proxy.golang.org: i/o timeout) </summary>
 
-Do a docker daemon restart.
+Do a docker daemon restart <pre>./dev.sh restart_docker_daemon</pre>
 
 </details>
 
@@ -153,24 +152,15 @@ Do a docker daemon restart.
 First, clean the e2eTests directory and all the submodules.
 
 ```bash
-sudo rm -rf e2eTests/tmp e2eTests/bin docker-compose.yml && ./gradlew clean
+rm -rf docker-compose.yml && ./gradlew clean
 ```
 
-Stop the running containers:
+And then do:
+
 ```bash
-docker stop tsd db mq proxy interceptor postgres ingest verify finalize mapper doa cegamq cegaauth 
+./dev.sh cleanup_environment
 ```
 
-Remove the stopped containers:
-```bash
-docker rm tsd db mq proxy interceptor postgres ingest verify finalize mapper doa cegamq cegaauth --force
-```
-
-Remove the stale images:
-```bash
-docker rmi tsd-proxy:latest tsd-api-mock:latest mq-interceptor:latest --force
-```
-
-And then finally, restart the Docker Daemon.
+And then finally, restart the Docker Daemon using <pre>./dev.sh restart_docker_daemon</pre>.
 
 </details>
