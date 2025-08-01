@@ -142,7 +142,7 @@ For migration guidance to Docker Compose, visit [migrate to docker compose](http
 <details>
   <summary>Docker fails to build mq-interceptor (dial tcp: lookup proxy.golang.org: i/o timeout) </summary>
 
-Do a docker daemon restart <pre>./dev.sh restart_docker_daemon</pre>
+Do a docker daemon restart `./dev.sh restart_docker_daemon`
 
 </details>
 
@@ -161,6 +161,6 @@ And then do:
 ./dev.sh cleanup_environment
 ```
 
-And then finally, restart the Docker Daemon using <pre>./dev.sh restart_docker_daemon</pre>.
+And then finally, restart the Docker Daemon using `./dev.sh restart_docker_daemon`
 
 </details>
