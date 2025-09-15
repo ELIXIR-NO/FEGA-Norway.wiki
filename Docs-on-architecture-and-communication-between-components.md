@@ -1,4 +1,4 @@
-## Communication bewteen components
+## Communication between components
 
 ### Lega-commander interaction on upload:
 
