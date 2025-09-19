@@ -14,7 +14,7 @@ https://www.tldraw.com/f/UXC1rBem3Qiihyw-lAYTh?d=v-2112.-1203.4468.2646.6EUppOUS
 https://www.tldraw.com/f/adN7lBg0G9GkugR6RaBFU?d=v-2102.-1421.4805.3162.6EUppOUSacNs9lF9ZkzPT
 
 
-### Dataset operations overview 
+### Dataset ingestion operations overview 
 
 (mapping, release)
 
@@ -25,8 +25,20 @@ https://www.tldraw.com/f/_N9LeQDuAlprD3jaCbpZF?d=v-1841.-1360.4155.2734.6EUppOUS
 
 ### File ingestion cancel overview
 
+(only possible from Submission portal before a Dataset release)
+
 ![ingest-cancel-overview](https://github.com/user-attachments/assets/f25d34c9-37f8-4d73-802a-ba1d0c582a58)
 
 https://www.tldraw.com/f/l4p-CV1Rkp_3nb5McUbNB?d=v-1918.-1883.4805.3162.6EUppOUSacNs9lF9ZkzPT
+
+
+### Dataset export staging
+
+![dataset-export-staging](https://github.com/user-attachments/assets/afe6bcda-d2c5-4d3d-bba8-8b59293c5055)
+
+https://www.tldraw.com/f/431F88PTa-CDDZ_o9okix?d=v-944.-1215.2403.1581.6EUppOUSacNs9lF9ZkzPT
+
+
+### Dataset download with lega-commander
 
 
