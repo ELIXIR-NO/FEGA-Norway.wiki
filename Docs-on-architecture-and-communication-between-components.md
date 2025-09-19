@@ -1,18 +1,22 @@
-### Lega-commander interaction on upload:
+### Lega-commander interaction on upload
 
 ![lega-commander comms](https://github.com/user-attachments/assets/ffbd8c1e-9a65-4d57-9d16-e4f1cdd05968)
 
 https://www.tldraw.com/f/UXC1rBem3Qiihyw-lAYTh?d=v-2112.-1203.4468.2646.6EUppOUSacNs9lF9ZkzPT
 
 
-### File ingestion sub-process (incomplete, verify routing keys and queue names)
+### File ingestion sub-process 
+
+(incomplete, verify routing keys and queue names)
 
 ![ingest-process-overview(1)](https://github.com/user-attachments/assets/7b63b7d3-38b3-4bbd-9012-631c4f46e647)
 
 https://www.tldraw.com/f/adN7lBg0G9GkugR6RaBFU?d=v-2102.-1421.4805.3162.6EUppOUSacNs9lF9ZkzPT
 
 
-### Dataset operations overview (mapping, release)
+### Dataset operations overview 
+
+(mapping, release)
 
 ![dataset-operations-overview](https://github.com/user-attachments/assets/ff410dcc-41a8-47f8-be06-32d29cb4e905)
 
