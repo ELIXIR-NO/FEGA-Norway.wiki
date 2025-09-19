@@ -117,6 +117,55 @@ add new feature #minor_clearinghouse
 
 If there are no changes under the `/clearinghouse` path, no new package will be released for `clearinghouse`.
 
+
+### Forgot to Add a Bump Marker?
+
+If you forget to include a bump marker (e.g. `#minor_clearinghouse`) in your commit message, you have two options before merging:
+
+#### 1. Amend the Commit (recommended if it’s the most recent commit)
+
+Suppose your last commit was:
+
+```text
+git commit -m "implement getVisa()"
+```
+
+You realize you forgot the bump marker for `clearinghouse`. Amend the commit:
+
+```bash
+git commit --amend
+```
+
+Edit the commit message to:
+
+```text
+implement getVisa() #minor_clearinghouse
+```
+
+Then push the updated commit (force-push if the branch was already pushed):
+
+```bash
+git push --force
+```
+
+Now, when the branch is merged:
+
+* Changes in `/clearinghouse` will trigger a **minor** version bump.
+* Other components follow default behavior unless explicitly marked.
+
+#### 2. Add a New Commit (alternative if you don’t want to rewrite history)
+
+If you prefer not to amend, you can create a new commit just for the missing marker:
+
+```text
+add missing marker #minor_clearinghouse
+```
+
+When the branch is merged:
+
+* The bump marker will still be recognized.
+* Other components follow their default behavior unless explicitly marked.
+
 ## Various
 * How to increment the minor/major version number of an artifact (rather than the automatic patch-increment)
 * SpotlessCheck and spotlessApply
