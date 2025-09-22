@@ -34,11 +34,14 @@ https://www.tldraw.com/f/l4p-CV1Rkp_3nb5McUbNB?d=v-1918.-1883.4805.3162.6EUppOUS
 
 ### Dataset export staging
 
-![dataset-export-staging](https://github.com/user-attachments/assets/afe6bcda-d2c5-4d3d-bba8-8b59293c5055)
+![dataset-export-staging-v2](https://github.com/user-attachments/assets/de00bc23-b6f5-4020-9a2e-cd36acd84b07)
 
 https://www.tldraw.com/f/431F88PTa-CDDZ_o9okix?d=v-944.-1215.2403.1581.6EUppOUSacNs9lF9ZkzPT
 
 
 ### Dataset download with lega-commander
 
+![dataset-download-process](https://github.com/user-attachments/assets/15dc5741-26df-4580-b043-b3caf5a7564d)
+
+https://www.tldraw.com/f/MHTaX5VTAgw-vnXOeH3rI?d=v-1566.-1444.4706.3097.6EUppOUSacNs9lF9ZkzPT
 
