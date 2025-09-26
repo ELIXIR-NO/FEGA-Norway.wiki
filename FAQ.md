@@ -57,7 +57,7 @@ This bumps the **minor** version of `clearinghouse`.
 Other changed components in the same branch will follow the default patch bump unless explicitly marked.
 
 ### Commit Message Check
-There is a workflow that validates commit messages for correct _component names_. If your commit message includes #major, #minor, or #bump, the workflow checks that the referenced component name matches an existing component. The workflow fails if there is a mismatch.
+There is a workflow that validates commit messages for correct _component names_. If your commit message includes #major, #minor, or #patch, the workflow checks that the referenced component name matches an existing component. The workflow fails if there is a mismatch.
 ### Multiple Components in One Branch
 
 * You can specify bumps for multiple components across different commit messages in the **same branch**.
