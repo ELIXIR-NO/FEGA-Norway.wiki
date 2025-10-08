@@ -178,7 +178,22 @@ When the branch is merged:
 * Where is the GPG signing key published (public servers)
 
 ## GitHub workflows
-* Which workflows are triggered when and how
+
+This is a list of all GitHub workflows in this repository, along with a brief description and their respective triggers. For better understanding, you can also check the workflow YAML files in the `.github/workflows` directory.
+
+| Workflow | Description | Trigger |
+|----------|-------------|---------|
+| **action-linter.yml** | Lints all YAML, JSON, and GitHub Action files in pull requests using a JSON/YAML validator and Actionlint. | Pull requests modifying `*.yaml`, `*.yml`, or `*.json` files |
+| **build-and-test.yml** | Builds the project with Gradle and runs unit and end-to-end tests. | On any push |
+| **check-commit-message.yml** | Checks PR commit messages for invalid version bumps and fails if typos are found. | Pull requests targeting `main` branch |
+| **codeql.yml** | Performs CodeQL security analysis on Java and Go code. | Pushes to `main` branch |
+| **detect-changed-components.yml** | Detects which components in the repo have changed and outputs a matrix for use in other workflows. | Called via `workflow_call` (used by other workflows) |
+| **format-code.yml** | Checks and applies code formatting via Gradle Spotless and commits changes automatically if needed. | Pushes or PRs affecting `lib/**`, `services/**`, or `buildSrc/**` on `main` |
+| **pre-release-check.yml** | Performs a dry-run build/publish for changed components (JARs, Docker images, Go binaries) and generates changelogs; ensures nothing will break in the release process. | Pull requests targeting `main` branch |
+| **publish-and-release.yml** | Runs after a merged PR, publishes new versions of changed components (JARs, Docker images, Go binaries), creates GitHub Releases, tags releases, and generates changelogs. | Closed and merged pull requests targeting `main` |
+| **remove-old-images.yml** | Scheduled workflow that removes old or untagged Docker images from the GitHub Container Registry. | Scheduled (cron) Mondays at 02:10 UTC, or manually via workflow dispatch |
+| **scan-images.yml** | Runs Trivy vulnerability scans on updated Docker images for `localega-tsd-proxy` and `mq-interceptor` and uploads results to GitHub Security. | Closed/merged PRs to `main` that modify `services/localega-tsd-proxy/**` or `services/mq-interceptor/**` |
+
 
 ## e2eTest
 * Missing parts of how to run e2etest (only available as comments in a merged [PR](https://github.com/ELIXIR-NO/FEGA-Norway/pull/333)#)
