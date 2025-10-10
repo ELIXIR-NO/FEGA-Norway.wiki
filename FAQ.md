@@ -26,6 +26,7 @@ We have these components:
 * **localega-tsd-proxy**
 * **mq-interceptor**
 * **tsd-api-mock**
+* **FEGA-Norway(our main repository)**
 
 ### Triggering a New Tag
 
