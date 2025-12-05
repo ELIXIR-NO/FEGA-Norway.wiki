@@ -174,8 +174,8 @@ When the branch is merged:
 * SpotlessCheck and spotlessApply
 
 ## JAR signing keys
-In order to publish to Maven Central, all files must be _signed_ with a GPG key.
-A new key can be created with the following command:
+In order to publish to Maven Central, all artifacts must be _signed_ with a GPG key.
+A new signing key can be created with the following command:
 ```bash
 gpg --gen-key
 ```
@@ -206,8 +206,17 @@ The result will be a single line with about 1220 characters, looking something l
 
 To rotate the signing key in GitHub, go to the [FEGA-Norway](https://github.com/ELIXIR-NO/FEGA-Norway) repository and click on "Settings". Then select "Actions" from the "Secrets and Variables" drop-down menu in the panel on the left. Click the pencil-icon on the `SIGNING_KEY_BASE64` repository secret to edit it, and paste in the key on a single line. Update the `SIGNING_PASSWORD` to the corresponding password for the key.
 
+The public part of the signing key can be used to verify signatures. This is not really used by us, but to allow other people the chance to verify the signatures of our Maven Central artifacts, we must upload the public key to a _public key server_. That can be done with this command:
 
+```bash
+gpg --keyserver <keyserver> --send-keys <fingerprint>
+```
 
+So far, we have made the public key available on two public servers:
+  * keyserver.ubuntu.com
+  * keys.openpgp.org
+
+The last key server requires you to verify the key by clicking on a link in an email sent to fega-norway-support@elixir.no. It is possible to upload different versions of the "same key" (with same owner/email), and they will all be listed if you search with the email address.
 
 
 ## Secrets
