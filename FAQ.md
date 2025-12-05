@@ -173,6 +173,43 @@ When the branch is merged:
 * How to increment the minor/major version number of an artifact (rather than the automatic patch-increment)
 * SpotlessCheck and spotlessApply
 
+## JAR signing keys
+In order to publish to Maven Central, all files must be _signed_ with a GPG key.
+A new key can be created with the following command:
+```bash
+gpg --gen-key
+```
+If you get an error saying "gpg: agent_genkey failed: No pinentry", you can add the argument `--pinentry-mode loopback`.
+
+Enter the following information in the interactive dialog. You must also choose a password to protect the private key (for instance with [this generator](https://bitwarden.com/password-generator/))
+```
+Real name :  Federated EGA Norway
+Email     :  fega-norway-support@elixir.no
+```
+
+You can list all the keys in your "keyring" with the command: `gpg --list-keys`. They will be shown like this:
+```
+pub   ed25519 2025-04-09 [SC] [expires: 2027-04-09]
+      A9CD638727AE6815FB12EB8FF97FCD66B6BD0F8D
+uid           [ultimate] FEGA Norway Team <fega-norway-support@elixir.no>
+sub   cv25519 2025-04-09 [E] [expires: 2027-04-09]
+```
+The hex-string shown on the second line here is the _fingerprint_ of the key, which serves as a unique identifier.
+
+To export the private key in ASCII-format (rather than binary), you can use the "armor" option in combination with "export-secret-keys". This will give you a multi-line file with a header and footer (on the form `-----BEGIN PGP PRIVATE KEY BLOCK-----`). However, since Gradle is not able to import variables that includes newlines, we must convert the key file to _base64_ format without any newlines. This can be done with the following command:
+ 
+```bash
+gpg --armor --export-secret-keys <fingerprint> | base64 -w 0
+```
+
+The result will be a single line with about 1220 characters, looking something like this: `LS0tLS1CRUdJTiBQ.....xPQ0stLS0tLQo=`. Note that if you run the export command above multiple times, the resulting output will be different each time. This is because the private key is encrypted in the output file using your chosen password and a random _salt_, and the salt value is generated anew for each export which also means that the encryption looks different. But the decrypted key will still be the same in all cases.
+
+To rotate the signing key in GitHub, go to the [FEGA-Norway](https://github.com/ELIXIR-NO/FEGA-Norway) repository and click on "Settings". Then select "Actions" from the "Secrets and Variables" drop-down menu in the panel on the left. Click the pencil-icon on the `SIGNING_KEY_BASE64` repository secret to edit it, and paste in the key on a single line. Update the `SIGNING_PASSWORD` to the corresponding password for the key.
+
+
+
+
+
 ## Secrets
 * Where are the keys
 * how to rotate them
