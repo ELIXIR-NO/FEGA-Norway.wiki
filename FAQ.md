@@ -202,9 +202,9 @@ To export the private key in ASCII-format (rather than binary), you can use the 
 gpg --armor --export-secret-keys <fingerprint> | base64 -w 0
 ```
 
-The result will be a single line with about 1220 characters, looking something like this: `LS0tLS1CRUdJTiBQ.....xPQ0stLS0tLQo=`. Note that if you run the export command above multiple times, the resulting output will be different each time. This is because the private key is encrypted in the output file using your chosen password and a random _salt_, and the salt value is generated anew for each export which also means that the encryption looks different. But the decrypted key will still be the same in all cases.
+The result will be a single line with about 1220 characters, looking something like this: `LS0tLS1CRUdJTiBQ.....xPQ0stLS0tLQo=`. Note that if you run the export command above multiple times, the resulting output will be different each time. This is because the private key is encrypted in the output file using your chosen password and a random _salt_, and the salt value is generated anew for each export, which means that the encryption will look different. But the decrypted key will still be the same in all cases.
 
-To rotate the signing key in GitHub, go to the [FEGA-Norway](https://github.com/ELIXIR-NO/FEGA-Norway) repository and click on "Settings". Then select "Actions" from the "Secrets and Variables" drop-down menu in the panel on the left. Click the pencil-icon on the `SIGNING_KEY_BASE64` repository secret to edit it, and paste in the key on a single line. Update the `SIGNING_PASSWORD` to the corresponding password for the key.
+To rotate the signing key in GitHub, go to the [FEGA-Norway](https://github.com/ELIXIR-NO/FEGA-Norway) repository and click on "Settings". Then select "Actions" from the "Secrets and Variables" drop-down menu in the panel on the left. Click the pencil-icon on the `SIGNING_KEY_BASE64` repository secret to edit it, and paste in the key on a single line. Update the `SIGNING_PASSWORD` secret to the corresponding password for the key.
 
 The public part of the signing key can be used to verify signatures. This is not really used by us, but to allow other people the chance to verify the signatures of our Maven Central artifacts, we must upload the public key to a _public key server_. That can be done with this command:
 
@@ -212,11 +212,11 @@ The public part of the signing key can be used to verify signatures. This is not
 gpg --keyserver <keyserver> --send-keys <fingerprint>
 ```
 
-So far, we have made the public key available on two public servers:
+So far, we have made the public key available on two servers:
   * keyserver.ubuntu.com
   * keys.openpgp.org
 
-The last key server requires you to verify the key by clicking on a link in an email sent to fega-norway-support@elixir.no. It is possible to upload different versions of the "same key" (with same owner/email), and they will all be listed if you search with the email address.
+The OpenPGP key server requires you to verify the key by clicking on a link in an email sent to fega-norway-support@elixir.no. It is possible to upload different versions of the "same key" (with same owner/email), and they will all be listed if you search with the email address.
 
 
 ## Secrets
