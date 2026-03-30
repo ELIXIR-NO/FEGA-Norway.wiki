@@ -256,3 +256,53 @@ This is a list of all GitHub workflows in this repository, along with a brief de
 > NB! Access to the .github folder inside this web-site folder needs to be blocked at nginx or similar level
 >
 > NB2! Although static, the web-pages have a LS AAI login button integrated needing parameters including redirection to REST API endpoints in the LocalEGATSDProxy service upon completion.
+
+## Verified Broken Versions
+
+This instruction mandates that any image version confirmed to be buggy **must be removed**.
+
+### 1. Create a Personal Access Token (PAT)
+
+Create a PAT with the following scope:
+
+- Packages → Delete
+
+---
+
+### 2. Find the Image Version ID
+
+Use the GitHub API to locate the version ID of the image you want to delete:
+
+```bash
+curl -s -H "Authorization: Bearer YOUR_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/orgs/ELIXIR-NO/packages/container/fega-norway/versions \
+  | jq '.[] | select(.metadata.container.tags[]? == "COMPONENT_NAME-VERSION")'
+```
+
+- Replace `YOUR_PAT` with your token  
+- Replace `COMPONENT_NAME-VERSION` with the image tag  
+
+Copy the `version id` from the output — you’ll need it for the next step.
+
+---
+
+### 3. Delete the Image Version
+
+Use the GitHub API to delete the image version:
+
+```bash
+curl -X DELETE -H "Authorization: Bearer YOUR_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/orgs/ELIXIR-NO/packages/container/fega-norway/versions/VERSION_ID
+```
+
+- Replace `YOUR_PAT` with your token  
+- Replace `VERSION_ID` with the ID you copied earlier  
+
+---
+
+### Notes
+
+- Deletion is **permanent** — double-check the version before removing it.
+- Ensure the image is truly verified as buggy before proceeding.
