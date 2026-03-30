@@ -303,7 +303,7 @@ curl -X DELETE -H "Authorization: Bearer YOUR_PAT" \
 
 ---
 
-### Notes
+##### Notes
 
 - Deletion is **permanent** — double-check the version before removing it.
 - Ensure the image is truly verified as buggy before proceeding.
@@ -319,3 +319,45 @@ Edit the release title and append:
 ```
 
 This ensures the version is clearly marked as broken and visible to everyone reviewing the release list.
+
+### 3. Delete a Tag Using GitHub API
+
+GitHub exposes tags as Git references under `refs/tags`.
+
+---
+
+#### 3.1 Create a Personal Access Token (PAT)
+
+Create a PAT with the following scope:
+
+- repo
+
+---
+
+#### 3.2 Delete Tag via API
+Use the GitHub API to delete the tag:
+
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer YOUR_PAT" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/OWNER/REPO/git/refs/tags/TAG_NAME
+```
+
+Example:
+
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer YOUR_PAT" \
+  https://api.github.com/repos/myuser/myrepo/git/refs/tags/v1.0.0
+```
+
+---
+
+##### Notes
+
+- If the tag still appears locally on another machine, run:
+
+```bash
+git fetch --prune --tags
+```
