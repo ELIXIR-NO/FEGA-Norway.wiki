@@ -259,7 +259,7 @@ This is a list of all GitHub workflows in this repository, along with a brief de
 
 ## Verified Broken Versions
 
-This instruction mandates that any image version confirmed to be buggy **must be removed**.
+If an image version is identified and confirmed as buggy, it should be removed from use:
 
 ### 1. Create a Personal Access Token (PAT)
 
