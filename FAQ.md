@@ -306,3 +306,15 @@ curl -X DELETE -H "Authorization: Bearer YOUR_PAT" \
 
 - Deletion is **permanent** — double-check the version before removing it.
 - Ensure the image is truly verified as buggy before proceeding.
+
+### 4. Mark Release as Verified Broken
+
+Go to the **Releases** page and find the version.
+
+Edit the release title and append:
+
+```
+-verified-broken
+```
+
+This ensures the version is clearly marked as broken and visible to everyone reviewing the release list.
