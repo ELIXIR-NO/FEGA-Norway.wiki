@@ -341,17 +341,8 @@ Use the GitHub API to delete the tag:
 curl -X DELETE \
   -H "Authorization: Bearer YOUR_PAT" \
   -H "Accept: application/vnd.github+json" \
-  https://api.github.com/repos/OWNER/REPO/git/refs/tags/TAG_NAME
+  https://api.github.com/repos/ELIXIR-NO/fega-norway/git/refs/tags/TAG_NAME
 ```
-
-Example:
-
-```bash
-curl -X DELETE \
-  -H "Authorization: Bearer YOUR_PAT" \
-  https://api.github.com/repos/myuser/myrepo/git/refs/tags/v1.0.0
-```
-
 ---
 
 ##### Notes
