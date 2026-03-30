@@ -261,7 +261,8 @@ This is a list of all GitHub workflows in this repository, along with a brief de
 
 If an image version is identified and confirmed as buggy, it should be removed from use:
 
-### 1. Create a Personal Access Token (PAT)
+### 1. Remove Broken Image
+#### 1.1 Create a Personal Access Token (PAT)
 
 Create a PAT with the following scope:
 
@@ -269,7 +270,7 @@ Create a PAT with the following scope:
 
 ---
 
-### 2. Find the Image Version ID
+#### 1.2 Find the Image Version ID
 
 Use the GitHub API to locate the version ID of the image you want to delete:
 
@@ -287,7 +288,7 @@ Copy the `version id` from the output — you’ll need it for the next step.
 
 ---
 
-### 3. Delete the Image Version
+#### 1.3 Delete the Image Version
 
 Use the GitHub API to delete the image version:
 
@@ -307,7 +308,7 @@ curl -X DELETE -H "Authorization: Bearer YOUR_PAT" \
 - Deletion is **permanent** — double-check the version before removing it.
 - Ensure the image is truly verified as buggy before proceeding.
 
-### 4. Mark Release as Verified Broken
+### 2. Mark Release as Verified Broken
 
 Go to the **Releases** page and find the version.
 
