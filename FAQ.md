@@ -235,11 +235,11 @@ This is a list of all GitHub workflows in this repository, along with a brief de
 | **check-commit-message.yml** | Checks PR commit messages for invalid version bumps and fails if typos are found. | Pull requests targeting `main` branch |
 | **codeql.yml** | Performs CodeQL security analysis on Java and Go code. | Pushes to `main` branch |
 | **detect-changed-components.yml** | Detects which components in the repo have changed and outputs a matrix for use in other workflows. | Called via `workflow_call` (used by other workflows) |
-| **format-code.yml** | Checks and applies code formatting via Gradle Spotless and commits changes automatically if needed. | Pushes or PRs affecting `lib/**`, `services/**`, or `buildSrc/**` on `main` |
 | **pre-release-check.yml** | Performs a dry-run build/publish for changed components (JARs, Docker images, Go binaries) and generates changelogs; ensures nothing will break in the release process. | Pull requests targeting `main` branch |
 | **publish-and-release.yml** | Runs after a merged PR, publishes new versions of changed components (JARs, Docker images, Go binaries), creates GitHub Releases, tags releases, and generates changelogs. | Closed and merged pull requests targeting `main` |
 | **remove-old-images.yml** | Scheduled workflow that removes old or untagged Docker images from the GitHub Container Registry. | Scheduled (cron) Mondays at 02:10 UTC, or manually via workflow dispatch |
 | **scan-images.yml** | Runs Trivy vulnerability scans on updated Docker images for `localega-tsd-proxy` and `mq-interceptor` and uploads results to GitHub Security. | Closed/merged PRs to `main` that modify `services/localega-tsd-proxy/**` or `services/mq-interceptor/**` |
+| **spotless-check.yml** | Checks code formatting via Gradle Spotles | Pushes or PRs affecting `lib/**`, `services/**`, or `buildSrc/**` on `main` |
 
 
 ## e2eTest
