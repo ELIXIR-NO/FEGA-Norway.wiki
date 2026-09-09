@@ -1,3 +1,7 @@
+# Notice
+The content of this Wiki has mostly been reworked into a new docs site here: https://elixir-no.github.io/FEGA-Norway/
+
+
 # Welcome to the FEGA‐Norway Project Wiki
 Welcome to the FEGA-Norway Project, a crucial initiative focused on streamlining and enhancing the Norwegian adaptations of the FEGA and GDI projects. This monorepo, a consolidation of previously separate repositories, serves as a central hub for libraries, tools, and services uniquely tailored to Norway's infrastructure needs.
 
